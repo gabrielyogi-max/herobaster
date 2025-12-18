@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definity - Make Things Happen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding-top: 20px !important;
+            padding-bottom: 20px !important;
+        }
+
+        .nav-scrolled .nav-link {
+            color: #1a1a1a !important;
+        }
+        .nav-scrolled .nav-link:hover {
+            color: #666 !important;
+        }
+
+        .nav-scrolled .logo-box {
+            border-color: #1a1a1a !important;
+            color: #1a1a1a !important;
+        }
+        .nav-scrolled .logo-box:hover {
+            background-color: #1a1a1a !important;
+            color: white !important;
+        }
+        
+        .nav-scrolled .icon-link {
+            color: #1a1a1a !important;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+
+        @keyframes scrollWheel {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+        }
+
+        .animate-scroll-wheel {
+            animation: scrollWheel 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-8 text-white">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="logo-box border-2 border-white px-4 py-1 text-xl font-bold tracking-widest uppercase hover:bg-white hover:text-black transition-colors duration-300">
+                Definity
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-xs font-bold tracking-widest">
+                <a href="#home" class="nav-link hover:text-gray-300 transition-colors">HOME</a>
+                <a href="#about" class="nav-link hover:text-gray-300 transition-colors">ABOUT</a>
+                <a href="#services" class="nav-link hover:text-gray-300 transition-colors">SERVICES</a>
+                <a href="#portfolio" class="nav-link hover:text-gray-300 transition-colors">PORTFOLIO</a>
+                <a href="#contact" class="nav-link hover:text-gray-300 transition-colors">CONTACT</a>
+            </div>
+
+            <!-- Icons -->
+            <div class="hidden md:flex items-center space-x-6 text-xs font-bold">
+                <a href="#" class="icon-link hover:text-gray-300 transition-colors"><i class="fas fa-search"></i> SEARCH</a>
+                <a href="#" class="icon-link hover:text-gray-300 transition-colors">EN <i class="fas fa-caret-down"></i></a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl nav-link">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex flex-col justify-center items-center text-center text-white px-4 relative">
+        <div class="space-y-8 max-w-4xl">
+            <p class="text-xs md:text-sm font-bold tracking-[0.2em] uppercase text-gray-200">
+                Corporate / Agency / Freelancer / Portfolio
+            </p>
+            
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-wider leading-tight">
+                MAKE THINGS <br> HAPPEN
+            </h1>
+            
+            <div class="pt-8">
+                <a href="#about" class="bg-white text-black px-10 py-4 text-xs font-bold tracking-widest uppercase hover:bg-gray-100 transition-all hover:scale-105 duration-300 inline-block shadow-lg">
+                    Learn More
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 animate-bounce cursor-pointer" onclick="document.querySelector('#about').scrollIntoView()">
+            <div class="w-[30px] h-[50px] border-2 border-white rounded-full flex justify-center p-2 opacity-70">
+                <div class="w-1 h-2 bg-white rounded-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-white text-center">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-4">Who We Are</h2>
+            <h3 class="text-3xl md:text-4xl font-bold mb-8 leading-tight">We are a digital agency that believes in the power of creative ideas and great design.</h3>
+            <p class="text-gray-600 leading-relaxed mb-12">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            </p>
+            <div class="h-1 w-20 bg-black mx-auto"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group">
+                    <i class="fas fa-desktop text-4xl mb-6 text-gray-800 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-lg font-bold uppercase tracking-wide mb-4">Web Design</h4>
+                    <p class="text-gray-500 text-sm leading-loose">Creating beautiful, functional websites that drive results and enhance your brand identity.</p>
+                </div>
+                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group">
+                    <i class="fas fa-mobile-alt text-4xl mb-6 text-gray-800 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-lg font-bold uppercase tracking-wide mb-4">Mobile Apps</h4>
+                    <p class="text-gray-500 text-sm leading-loose">Developing intuitive mobile applications for both iOS and Android platforms.</p>
+                </div>
+                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group">
+                    <i class="fas fa-chart-line text-4xl mb-6 text-gray-800 group-hover:scale-110 transition-transform"></i>
+                    <h4 class="text-lg font-bold uppercase tracking-wide mb-4">Marketing</h4>
+                    <p class="text-gray-500 text-sm leading-loose">Strategic digital marketing solutions to grow your audience and increase engagement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase mb-4">Our Work</h2>
+                <h3 class="text-3xl font-bold">Featured Projects</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+                <!-- Portfolio Item 1 -->
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1481487484168-9b930d5b7d9f?auto=format&fit=crop&q=80" alt="Project 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">Minimal Brand</h4>
+                        <p class="text-xs tracking-widest uppercase">Branding / Design</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 2 -->
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&q=80" alt="Project 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">Web Concept</h4>
+                        <p class="text-xs tracking-widest uppercase">UI/UX / Web</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 3 -->
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&q=80" alt="Project 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">Architecture</h4>
+                        <p class="text-xs tracking-widest uppercase">Photography</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 4 -->
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1558655146-d09347e0b7a8?auto=format&fit=crop&q=80" alt="Project 4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">Creative Studio</h4>
+                        <p class="text-xs tracking-widest uppercase">Office / Culture</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 5 -->
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1531297461136-82lw9z1p7e?auto=format&fit=crop&q=80" alt="Project 5" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">Tech Life</h4>
+                        <p class="text-xs tracking-widest uppercase">Development</p>
+                    </div>
+                </div>
+                <!-- Portfolio Item 6 -->
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80" alt="Project 6" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
+                        <h4 class="text-xl font-bold mb-2">Workspace</h4>
+                        <p class="text-xs tracking-widest uppercase">Interior</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <h2 class="text-2xl font-bold mb-4 uppercase tracking-widest">Definity</h2>
+                    <p class="text-gray-500 text-sm">© 2024 Definity Agency. All rights reserved.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-twitter text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-facebook text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
