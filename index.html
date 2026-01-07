@@ -82,6 +82,37 @@
         .animate-scroll-wheel {
             animation: scrollWheel 1.5s infinite;
         }
+
+        .text-3d {
+             text-shadow:
+                1px 1px 0 #ccc,
+                2px 2px 0 #c9c9c9,
+                3px 3px 0 #bbb,
+                4px 4px 0 #b9b9b9,
+                5px 5px 0 #aaa,
+                6px 6px 1px rgba(0,0,0,.1),
+                0 0 5px rgba(0,0,0,.1),
+                1px 1px 3px rgba(0,0,0,.3),
+                3px 3px 5px rgba(0,0,0,.2),
+                5px 5px 10px rgba(0,0,0,.25);
+            transition: all 0.3s ease;
+        }
+
+        .tilt-card {
+            transition: transform 0.1s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tilt-card:hover {
+            z-index: 20;
+        }
+
+        .tilt-card > * {
+            transform: translateZ(20px);
+        }
     </style>
 </head>
 <body class="antialiased text-gray-800">
@@ -123,7 +154,7 @@
                 Corporate / Agency / Freelancer / Portfolio
             </p>
             
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black tracking-wider leading-tight">
+            <h1 class="text-3d text-5xl md:text-7xl lg:text-8xl font-black tracking-wider leading-tight">
                 MAKE THINGS <br> HAPPEN
             </h1>
             
@@ -158,17 +189,17 @@
     <section id="services" class="py-24 bg-gray-50">
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group">
+                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group tilt-card">
                     <i class="fas fa-desktop text-4xl mb-6 text-gray-800 group-hover:scale-110 transition-transform"></i>
                     <h4 class="text-lg font-bold uppercase tracking-wide mb-4">Web Design</h4>
                     <p class="text-gray-500 text-sm leading-loose">Creating beautiful, functional websites that drive results and enhance your brand identity.</p>
                 </div>
-                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group">
+                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group tilt-card">
                     <i class="fas fa-mobile-alt text-4xl mb-6 text-gray-800 group-hover:scale-110 transition-transform"></i>
                     <h4 class="text-lg font-bold uppercase tracking-wide mb-4">Mobile Apps</h4>
                     <p class="text-gray-500 text-sm leading-loose">Developing intuitive mobile applications for both iOS and Android platforms.</p>
                 </div>
-                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group">
+                <div class="p-8 hover:bg-white hover:shadow-xl transition-all duration-300 rounded-sm group tilt-card">
                     <i class="fas fa-chart-line text-4xl mb-6 text-gray-800 group-hover:scale-110 transition-transform"></i>
                     <h4 class="text-lg font-bold uppercase tracking-wide mb-4">Marketing</h4>
                     <p class="text-gray-500 text-sm leading-loose">Strategic digital marketing solutions to grow your audience and increase engagement.</p>
@@ -187,7 +218,7 @@
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
                 <!-- Portfolio Item 1 -->
-                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer tilt-card">
                     <img src="https://images.unsplash.com/photo-1481487484168-9b930d5b7d9f?auto=format&fit=crop&q=80" alt="Project 1" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
                         <h4 class="text-xl font-bold mb-2">Minimal Brand</h4>
@@ -195,7 +226,7 @@
                     </div>
                 </div>
                 <!-- Portfolio Item 2 -->
-                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer tilt-card">
                     <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&q=80" alt="Project 2" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
                         <h4 class="text-xl font-bold mb-2">Web Concept</h4>
@@ -203,7 +234,7 @@
                     </div>
                 </div>
                 <!-- Portfolio Item 3 -->
-                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer tilt-card">
                     <img src="https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&q=80" alt="Project 3" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
                         <h4 class="text-xl font-bold mb-2">Architecture</h4>
@@ -211,7 +242,7 @@
                     </div>
                 </div>
                 <!-- Portfolio Item 4 -->
-                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer tilt-card">
                     <img src="https://images.unsplash.com/photo-1558655146-d09347e0b7a8?auto=format&fit=crop&q=80" alt="Project 4" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
                         <h4 class="text-xl font-bold mb-2">Creative Studio</h4>
@@ -219,7 +250,7 @@
                     </div>
                 </div>
                 <!-- Portfolio Item 5 -->
-                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer tilt-card">
                     <img src="https://images.unsplash.com/photo-1531297461136-82lw9z1p7e?auto=format&fit=crop&q=80" alt="Project 5" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
                         <h4 class="text-xl font-bold mb-2">Tech Life</h4>
@@ -227,7 +258,7 @@
                     </div>
                 </div>
                 <!-- Portfolio Item 6 -->
-                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer">
+                <div class="group relative overflow-hidden h-64 md:h-80 cursor-pointer tilt-card">
                     <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80" alt="Project 6" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-center items-center text-white p-4 text-center">
                         <h4 class="text-xl font-bold mb-2">Workspace</h4>
